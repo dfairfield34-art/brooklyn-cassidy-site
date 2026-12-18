@@ -1,0 +1,186 @@
+// ============================================================
+// All the page text that repeats lives here. Edit and save.
+// ============================================================
+
+// Paste the GoHighLevel inbound webhook URL here once Derek approves it.
+// While it's empty, the form runs in "preview mode" and sends nothing.
+import type { EliasProps } from "@/components/ui/elias-author-hero"
+
+export const FORM_ENDPOINT = ""
+
+// Until FORM_ENDPOINT is set, the form opens the visitor's email app addressed here,
+// with everything they typed already filled in. Leave empty to keep preview mode.
+export const CONTACT_EMAIL = "hello@brooklyncassidy.online"
+
+// Images live in /public/img. BASE_URL keeps paths working on any host.
+export const img = (name: string, ext = "webp") => `${import.meta.env.BASE_URL}img/${name}.${ext}`
+
+// ---------- Hero (Elias layout) ----------
+// Every word in the hero is here. Keep the AI line in the description.
+export const heroProps: EliasProps = {
+  brand: { name: "Brooklyn Cassidy", href: "#top" },
+  navLinks: {
+    left: [
+      { label: "About", href: "#about" },
+      { label: "Content", href: "#pillars" },
+    ],
+    right: [
+      { label: "Work", href: "#work" },
+      { label: "Rates", href: "#rates" },
+    ],
+  },
+  navCta: { label: "Work with Brooklyn", href: "#inquire" },
+  navStatus: { label: "Now booking", detail: "Pilot Packs" },
+  name: { first: "Brooklyn", last: "Cassidy" },
+  intro: {
+    roles: ["AI creator", "Malibu", "UGC"],
+    headline: ["Sunny content", "your brand can", "run tomorrow."],
+    description:
+      "Brooklyn is a fictional AI creator by Two Valley Studio. Every image is AI-generated. Start with a $500 Pilot Pack.",
+  },
+  portrait: {
+    src: img("portrait-cutout"),
+    width: 900,
+    height: 1125,
+    alt: "Brooklyn Cassidy, AI-generated, smiling in a white tee with wind-blown blonde waves",
+  },
+  // The "books" card cycles through the offers. Prices match the rate card.
+  books: [
+    {
+      label: "Start here",
+      title: "Pilot Pack, $500",
+      coverLines: ["Pilot", "Pack", "$500"],
+      topics: ["2 videos", "5 photos", "1 post"],
+      art: "sunrise",
+      colors: { cover: "#f8dccb", type: "#13222c", spine: "#ff6b57" },
+      chapter: "What you get",
+      chapterTitle: "A low-risk first test",
+      text: "2 short videos with 4 hooks, 5 photos and 1 post on Brooklyn's feed, with 30 days of organic usage. You approve the concepts before anything is made.",
+    },
+    {
+      label: "Ongoing",
+      title: "Monthly Content Partner, $1,200 a month",
+      coverLines: ["Monthly", "partner", "$1,200"],
+      topics: ["4 videos", "10 photos", "2 posts"],
+      art: "days",
+      colors: { cover: "#d3e6f1", type: "#13222c", spine: "#9fd6ef" },
+      chapter: "What you get",
+      chapterTitle: "Content every month",
+      text: "4 videos and 10 photos a month, 2 posts on Brooklyn's channels, rolling 30-day organic usage and priority turnaround. 3-month minimum.",
+    },
+    {
+      label: "Single pieces",
+      title: "Single pieces from $150",
+      coverLines: ["Single", "pieces", "from $150"],
+      topics: ["Photo set $150", "Video $200", "3-pack $500"],
+      art: "path",
+      colors: { cover: "#e8d9c3", type: "#13222c", spine: "#17506b" },
+      chapter: "What you get",
+      chapterTitle: "Just what you need",
+      text: "A styled photo set (5 stills) for $150, one 15 to 30 second UGC video for $200, or a video 3-pack for $500.",
+    },
+  ],
+  bookCard: { href: "#rates", open: "Open", close: "Close and show the next offer", folio: "1" },
+  // The self-writing note: real house rules, no invented reviews or results.
+  letter: {
+    eyebrow: "A note to brands",
+    greeting: "Dear brand partner,",
+    stamp: "Seal & send",
+    postmark: "Malibu",
+    seal: "B",
+    sealing: "Sealed in Malibu",
+    messages: [
+      "Every post carries a clear AI label. No guessing.",
+      "I will never claim to have tried your product.",
+      "You approve the concepts before anything is made.",
+      "Start small with one $500 Pilot Pack.",
+    ],
+    counter: "Note",
+  },
+  socialLinks: [{ label: "Media kit (PDF)", href: `${import.meta.env.BASE_URL}media-kit.pdf` }],
+  motion: { cursor: { readLabel: "Open" } },
+}
+
+// ---------- Concept work ring (Work section) ----------
+// 12 different scenes, used twice so the copies sit on opposite sides of the ring.
+const ringScenes = ["concept-lip-oil", "concept-cold-brew", "coast-miles", "concept-tumbler", "porch-coffee", "concept-jewelry", "golden-hour", "concept-trail", "in-my-bag", "concept-beach", "about", "beach-to-country"]
+export const ringCards = [...ringScenes, ...ringScenes].map((n) => img(n))
+export const ringSky = img("ring-sky") // simple sunset gradient, made for this section
+
+// ---------- Concept work marquee (old Work section, kept so it can be swapped back) ----------
+export const workRows = [
+  [
+    { src: img("concept-lip-oil"), alt: "Beauty close-up: Brooklyn with a pink lip oil" },
+    { src: img("concept-cold-brew"), alt: "Coffee routine: Brooklyn pouring cold brew" },
+    { src: img("concept-tumbler"), alt: "Car selfie: Brooklyn with a sage travel tumbler" },
+    { src: img("concept-jewelry"), alt: "Unboxing: Brooklyn opening a small jewelry case" },
+    { src: img("concept-trail"), alt: "Trail hydration: Brooklyn with a water bottle" },
+  ],
+  [
+    { src: img("concept-beach"), alt: "Beach lifestyle: Brooklyn running into the surf" },
+    { src: img("in-my-bag"), alt: "Everyday carry: Brooklyn with a tote and yoga mat" },
+    { src: img("porch-coffee"), alt: "Brooklyn with a yellow mug on her porch" },
+    { src: img("concept-lip-oil"), alt: "Beauty close-up: Brooklyn with a pink lip oil" },
+    { src: img("beach-to-country"), alt: "Brooklyn in boots at sunset by hay bales" },
+  ],
+  [
+    { src: img("concept-tumbler"), alt: "Car selfie: Brooklyn with a sage travel tumbler" },
+    { src: img("concept-jewelry"), alt: "Unboxing: Brooklyn opening a small jewelry case" },
+    { src: img("coast-miles"), alt: "Brooklyn running the Malibu coast path" },
+    { src: img("concept-cold-brew"), alt: "Coffee routine: Brooklyn pouring cold brew" },
+    { src: img("concept-beach"), alt: "Beach lifestyle: Brooklyn running into the surf" },
+  ],
+]
+
+export const pillars = [
+  { name: "Coast Miles", img: "coast-miles", alt: "Brooklyn running on the Malibu coast path", text: "Coast runs with one-more-mile energy.", fits: "Activewear, running shoes, hydration" },
+  { name: "Porch Coffee", img: "porch-coffee", alt: "Brooklyn holding a yellow mug on her porch", text: "Slow mornings, big mugs, zero plans until 9.", fits: "Coffee, cold brew, drinkware, loungewear" },
+  { name: "Golden Hour Glow", img: "golden-hour", alt: "Brooklyn with wind-blown hair at golden hour", text: "Easy beauty in the best light of the day.", fits: "Lip oil, gloss, SPF, hair care, jewelry" },
+  { name: "In My Bag", img: "in-my-bag", alt: "Brooklyn with a canvas tote and yoga mat", text: "Everyday carry, product in hand.", fits: "Totes, drinkware, SPF, travel gear" },
+  { name: "Beach to Country", img: "beach-to-country", alt: "Brooklyn in boots and denim at sunset by hay bales", text: "Weekly series: beach by day, boots by night.", fits: "Western boots, denim, hospitality, travel" },
+]
+
+export const gallery = [
+  { img: "concept-lip-oil", alt: "Brooklyn applying a pink lip oil in a bright kitchen", cap: "Beauty close-up" },
+  { img: "concept-cold-brew", alt: "Brooklyn pouring cold brew at her kitchen counter", cap: "Coffee routine" },
+  { img: "concept-tumbler", alt: "Brooklyn in her car holding a sage travel tumbler", cap: "Car selfie, drinkware" },
+  { img: "concept-jewelry", alt: "Brooklyn in pajamas opening a small jewelry case", cap: "Jewelry unboxing scene" },
+  { img: "concept-trail", alt: "Brooklyn on a coastal trail holding a water bottle", cap: "Trail hydration" },
+  { img: "concept-beach", alt: "Brooklyn running into the surf at golden hour", cap: "Beach lifestyle" },
+]
+
+export const steps = [
+  ["Tell us the product", "Send product images, approved claims and any do's and don'ts. No shipping needed."],
+  ["Approve concepts", "We send 2 to 3 scene ideas and hooks. You pick before anything is made."],
+  ["Get your files", "Finals in about 5 business days, cropped for feed and stories, captions ready."],
+  ["Run and measure", "Post it, run it as an ad, or both. Extend usage any time."],
+]
+
+export const rules = [
+  ["Always labeled AI", "Platform AI label on, plus a plain AI-creator line in every caption."],
+  ["Paid means #ad", "#ad first, paid-partnership toggle on, and a synthetic performer line."],
+  ["No fake experiences", "Brooklyn never claims to taste, wear-test or get results. No fake reviews."],
+  ["Your claims only", "Health, beauty and fitness claims come from you in writing, or they don't run."],
+  ["Human approval", "A real producer approves every frame, caption and post time."],
+]
+
+export const plans = ["Pilot Pack ($500)", "Monthly Content Partner ($1,200/mo)", "Single pieces", "Not sure yet"]
+
+// ---------- Rates (glass pricing cards) ----------
+// "monthly" is the price shown; "yearly" must match it (we do not sell yearly).
+// formPlan is what gets pre-selected in the inquiry form.
+export const pricePlans = [
+  {
+    id: "single", name: "Single pieces", monthly: 150, yearly: 150, unit: "+", note: "Per piece, paid upfront", formPlan: plans[2],
+    features: ["Styled photo set, 5 stills: $150", "UGC video, 15 to 30s: $200", "Video 3-pack: $500", "4:5 and 9:16 crops", "30-day organic usage"],
+  },
+  {
+    id: "pilot", name: "Pilot Pack", monthly: 500, yearly: 500, unit: "", note: "One-time, paid upfront", popular: true, formPlan: plans[0],
+    features: ["2 UGC-style videos, 15 to 30s (4 hooks)", "5-photo styled set (4:5 and 9:16)", "1 post plus 2 stories on her channels", "30-day organic usage", "1 revision round"],
+  },
+  {
+    id: "monthly", name: "Monthly Content Partner", monthly: 1200, yearly: 1200, unit: "/mo", note: "3-month minimum", formPlan: plans[1],
+    features: ["4 videos and 10 photos a month", "2 posts on Brooklyn's channels", "Rolling 30-day organic usage", "Priority turnaround", "Concepts approved before production"],
+  },
+]
+export const categories = ["Activewear or running", "Coffee or drinks", "Beauty basics", "Drinkware or travel gear", "Bags or jewelry", "Western or boots", "Other"]

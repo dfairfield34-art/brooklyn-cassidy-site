@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  /* shadcn tokens the components use */
+  --color-ring: #ff6b57;
+  --color-background: #f5ecdf;
+
+  --font-display: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-ocean: #17506b;
+  --color-ocean-deep: #0d3247;
+  --color-sky: #9fd6ef;
+  --color-sand: #f5ecdf;
+  --color-sand-dark: #e8d9c3;
+  --color-sunset: #ff6b57;
+  --color-ink: #13222c;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 0; }
+  body { @apply bg-sand text-ink font-sans antialiased; overflow-x: clip; }
+  h1, h2, h3 { @apply font-display; }
+  :focus-visible { outline: 3px solid var(--color-sunset); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@utility btn { @apply inline-flex items-center justify-center min-h-11 px-6 rounded-full font-semibold transition-colors; }
+@utility btn-primary { @apply btn bg-sunset text-ink hover:bg-[#ff8170]; }
+@utility btn-ghost { @apply btn border-2 border-white/70 text-white hover:bg-white/10; }
+@utility field { @apply w-full min-h-11 rounded-xl border border-ink/20 bg-white px-4 py-2 text-base text-ink; }
+@utility label { @apply block text-sm font-semibold mb-1; }
+/* Editorial type system, matched to the hero */
+@utility eyebrow { @apply inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-ink/70; &::before { content: ""; @apply h-1.5 w-1.5 rounded-full bg-sunset; } }
+@utility section-title { @apply font-display text-4xl md:text-6xl font-medium tracking-[-0.025em] leading-[1.02] text-balance; }
+@utility snap-row { @apply flex gap-4 overflow-x-auto pb-4; scroll-snap-type: x mandatory; & > * { scroll-snap-align: start; flex: none; } }
+
+/* Hero text on phones */
+.hero-title { font-size: clamp(2.25rem, 7vw, 4.25rem); }
+
+/* Elias hero recolored to Brooklyn's palette (sand page, sunset accent, ink text) */
+.brooklyn-hero .ea-hero,
+[data-slot='elias'].brooklyn-hero {
+  --color-ea-page: #f5ecdf;
+  --color-ea-accent: #ff6b57;
+  --color-ea-ink: #13222c;
+  --color-ea-paper: #efe4d3;
+}
+
+/* "BROOKLYN" is 8 letters (the original name was 5), so the giant name is resized to keep it on screen */
+.brooklyn-hero .ea-name-first { font-size: 17.6cqw; }
+.brooklyn-hero .ea-name-last { font-size: 21.4cqw; }
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  .brooklyn-hero .ea-name-first {
+    font-size: calc(157 * var(--ea-u));
+    /* sit on the same baseline the original first line used */
+    top: calc(var(--ea-top) - 0.136em + 104 * var(--ea-u));
+  }
+  .brooklyn-hero .ea-name-last { font-size: calc(216 * var(--ea-u)); }
+}
+
+/* Halo ring (Work section): site fonts instead of the component's serif */
+.brooklyn-halo .hrh-root { --color-foreground: #13222c; }
+.brooklyn-halo .hrh-mark, .brooklyn-halo .hrh-head, .brooklyn-halo .hrh-stat b { font-family: var(--font-display); }
+.brooklyn-halo .hrh-mark { font-weight: 600; letter-spacing: -0.03em; }
+.brooklyn-halo .hrh-count, .brooklyn-halo .hrh-stat small, .brooklyn-halo .hrh-nav { font-family: var(--font-mono); }
+.brooklyn-halo .hrh-nav { text-transform: uppercase; letter-spacing: 0.14em; font-size: 11px; }
+.brooklyn-halo .hrh-nav a, .brooklyn-halo .hrh-nav button { opacity: 0.8; }
+.brooklyn-halo .hrh-stat small, .brooklyn-halo .hrh-count small { opacity: 0.75; }
