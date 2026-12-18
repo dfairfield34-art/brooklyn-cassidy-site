@@ -1950,7 +1950,8 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
  * Below 1024px (phones and tablets) the contact button is its arrow disc alone; its label stays for screen
  * readers. On a desktop it shows the label beside the disc.
  */
-@media (max-width: 1023px) {
+/* TV: label collapses up to 1279px (was 1023px) because "Work with Brooklyn" is longer than the original label */
+@media (max-width: 1279px) {
   .ea-nav-cta .ea-cta {
     gap: 0;
     padding: 4px;
@@ -2076,8 +2077,8 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 }
 
-/* The navbar's status note needs the room a wider screen gives, so it appears from 1280px */
-@media (min-width: 1280px) {
+/* The navbar's status note needs the room a wider screen gives. TV: from 1400px (was 1280px) for our longer note */
+@media (min-width: 1400px) {
   .ea-nav-status {
     grid-area: left;
     justify-self: start;
