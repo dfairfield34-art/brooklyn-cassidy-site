@@ -5,7 +5,8 @@ import tailwindcss from "@tailwindcss/vite"
 
 export default defineConfig({
   // "./" makes the built site work from any folder or preview link.
-  base: "./",
+  // "/" so pages like /blog/my-post load their files from the site root.
+  base: "/",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: { "@": path.resolve(import.meta.dirname, "src") },

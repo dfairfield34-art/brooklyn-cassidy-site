@@ -3,9 +3,11 @@ import { createRoot } from "react-dom/client"
 import "./fonts.css"
 import "./index.css"
 import App from "./App"
+import { BlogIndex, BlogPost } from "./Blog"
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>
-)
+// Tiny router: /blog shows the post list, /blog/<slug> shows one post, everything else is the main page.
+const path = window.location.pathname.replace(/\/+$/, "")
+const m = path.match(/^\/blog(?:\/([a-z0-9-]+))?$/)
+const page = m ? (m[1] ? <BlogPost slug={m[1]} /> : <BlogIndex />) : <App />
+
+createRoot(document.getElementById("root")!).render(<StrictMode>{page}</StrictMode>)
