@@ -28,6 +28,7 @@ export default function App() {
         <Rates onPick={setPlan} />
         <Trust />
         <Inquiry plan={plan} setPlan={setPlan} />
+        <Closer />
       </main>
       <Footer />
       <TabNav />
@@ -154,7 +155,8 @@ function Pillars() {
 // Work: the Halo ring. Brooklyn's concept scenes build into a ring, the camera dives
 // inside it and the ring keeps turning (drag to spin). It mounts when you scroll near,
 // so the intro plays on arrival. The old marquee version is WorkMarquee below.
-export function Work() {
+// Dec 19: Derek asked for the halo ring as the page closer, so it now sits after the inquiry form.
+export function Closer() {
   const holder = useRef<HTMLDivElement>(null)
   const [near, setNear] = useState(false)
   useEffect(() => {
@@ -165,8 +167,8 @@ export function Work() {
     return () => io.disconnect()
   }, [])
   return (
-    <section id="work" ref={holder} className="brooklyn-halo h-[100svh] min-h-[640px] max-h-[1000px] w-full bg-sand pb-24" aria-label="Concept work">
-      <h2 className="sr-only">03 / Concept work: product in hand, in the styles brands buy most</h2>
+    <section id="closer" ref={holder} className="brooklyn-halo h-[100svh] min-h-[640px] max-h-[1000px] w-full bg-sand pb-24" aria-label="See you soon">
+      <h2 className="sr-only">See you soon: Brooklyn's concept work, one last spin</h2>
       {near && (
         <Suspense fallback={null}>
           {/* TV: wrapped so the floating tab bar never covers the headline and stats */}
@@ -176,11 +178,11 @@ export function Work() {
             nameSuffix=" Cassidy"
             cards={ringCards}
             sky={ringSky}
-            links={[{ label: "03 / Concept work", href: "#work" }, { label: "See rates", href: "#rates" }]}
-            loadingLabel="Loading concept work"
+            links={[{ label: "Start a Pilot Pack", href: "#inquire" }, { label: "Read the blog", href: "/blog" }]}
+            loadingLabel="One last spin"
             headline={[
-              [{ text: "Product in hand, in the styles brands buy most." }],
-              [{ text: "All AI-generated concept samples. Unsponsored, no brand affiliation." }],
+              [{ text: "Thanks for scrolling all the way down. Your product could be in the " }, { text: "next ring", underline: true }, { text: "." }],
+              [{ text: "Start with a $500 " }, { text: "Pilot Pack", underline: true }, { text: ". All scenes are AI-generated concepts, unsponsored." }],
             ]}
             stats={[
               { value: 12, label: "Concept scenes" },
