@@ -453,9 +453,15 @@ function Inquiry({ plan, setPlan }: { plan: string; setPlan: (p: string) => void
 export function Footer() {
   return (
     <footer className="bg-ink text-white/75 text-sm">
-      <div className="mx-auto max-w-6xl px-4 pt-10 pb-28 flex flex-col md:flex-row gap-4 justify-between">
-        <p>Brooklyn Cassidy is a fictional AI creator. She is not a real person and does not personally use, taste or test products.</p>
-        <p className="shrink-0"><a href="/blog" className="underline underline-offset-4 hover:text-white mr-4">Blog</a>© 2026 Two Valley Studio · A Fairfield Kr8tive LLC brand</p>
+      <div className="mx-auto max-w-6xl px-4 pt-10 pb-28 flex flex-col md:flex-row gap-6 justify-between">
+        <div className="space-y-2 max-w-xl">
+          <p>Brooklyn Cassidy is a fictional AI creator. She is not a real person and does not personally use, taste or test products.</p>
+          <p>Created and managed by Two Valley Studio.</p>
+        </div>
+        <div className="shrink-0 space-y-2 md:text-right">
+          <p><a href={"mailto:" + CONTACT_EMAIL} className="underline underline-offset-4 hover:text-white">{CONTACT_EMAIL}</a></p>
+          <p><a href="/blog" className="underline underline-offset-4 hover:text-white mr-4">Blog</a>© 2026 Two Valley Studio · A Fairfield Kr8tive LLC brand</p>
+        </div>
       </div>
     </footer>
   )
