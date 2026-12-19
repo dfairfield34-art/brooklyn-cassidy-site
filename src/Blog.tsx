@@ -1,6 +1,6 @@
 // Blog pages: /blog (list) and /blog/<slug> (one post). Posts live in src/posts.ts.
 import { useEffect } from "react"
-import { Footer } from "@/App"
+import { Footer, Trust } from "@/App"
 import { posts, getPost, type Post } from "@/posts"
 
 const nice = (d: string) =>
@@ -20,6 +20,7 @@ function BlogHeader() {
         <a href="/" className="font-display font-black uppercase tracking-[-0.045em] text-ink text-xl md:text-2xl">Brooklyn Cassidy</a>
         <div className="flex items-center gap-5 md:gap-8 text-sm uppercase tracking-[0.12em]">
           <a href="/blog" className="hover:text-sunset">Blog</a>
+          <a href="/brand-safety" className="hidden md:inline hover:text-sunset">Brand safety</a>
           <a href="/#rates" className="hidden sm:inline hover:text-sunset">Rates</a>
           <a href="/#inquire" className="btn-primary !py-2 !px-4 !text-sm normal-case tracking-normal">Work with Brooklyn</a>
         </div>
@@ -130,4 +131,15 @@ export function BlogPost({ slug }: { slug: string }) {
 function readTime(post: Post) {
   const words = post.body.map((b) => ("p" in b ? b.p : "quote" in b ? b.quote : "list" in b ? b.list.join(" ") : "h2" in b ? b.h2 : "")).join(" ").split(/\s+/).length
   return Math.max(1, Math.round(words / 220))
+}
+
+export function BrandSafetyPage() {
+  useMeta("Brand safety · Brooklyn Cassidy", "How Brooklyn Cassidy keeps brands safe: AI labels on every post, paid-post disclosures, no invented product claims, and human approval before anything posts.")
+  return (
+    <>
+      <BlogHeader />
+      <main id="top"><Trust /></main>
+      <Footer />
+    </>
+  )
 }

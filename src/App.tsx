@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from "react"
-import { Clapperboard, Image as ImageIcon, Images, Mail, Megaphone, PlaySquare, Smartphone, Sparkles, Tag, UserRound, Video } from "lucide-react"
+import { Clapperboard, Image as ImageIcon, Images, Mail, Megaphone, PlaySquare, ShieldCheck, Smartphone, Sparkles, Tag, UserRound, Video } from "lucide-react"
 import FormatHub from "@/components/ui/format-hub"
 import Elias from "@/components/ui/elias-author-hero"
 import { LiquidGlassTabBar } from "@/components/ui/liquid-glass-tab-bar"
@@ -26,7 +26,6 @@ export default function App() {
         <Formats />
         <Steps />
         <Rates onPick={setPlan} />
-        <Trust />
         <Inquiry plan={plan} setPlan={setPlan} />
         <Closer />
       </main>
@@ -53,6 +52,7 @@ const TABS = [
   { id: "pillars", label: "Content", icon: <Sparkles className="h-[22px] w-[22px]" aria-hidden="true" /> },
   { id: "work", label: "Work", icon: <Images className="h-[22px] w-[22px]" aria-hidden="true" /> },
   { id: "rates", label: "Rates", icon: <Tag className="h-[22px] w-[22px]" aria-hidden="true" /> },
+  { id: "trust", label: "Brand safety", icon: <ShieldCheck className="h-[22px] w-[22px]" aria-hidden="true" /> },
   { id: "inquire", label: "Contact", icon: <Mail className="h-[22px] w-[22px]" aria-hidden="true" /> },
 ]
 
@@ -79,6 +79,7 @@ function TabNav() {
   }, [])
 
   const go = (id: string) => {
+    if (id === "trust") { window.location.href = "/brand-safety"; return }
     setActive(id)
     jumping.current = true
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" })
@@ -90,7 +91,7 @@ function TabNav() {
       aria-label="Sections"
       className={`fixed inset-x-0 bottom-3 z-40 flex justify-center px-3 transition-all duration-500 ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-24 opacity-0"}`}
     >
-      <LiquidGlassTabBar items={TABS} value={active} onChange={go} className="max-w-[420px]" />
+      <LiquidGlassTabBar items={TABS} value={active} onChange={go} className="max-w-[520px]" />
     </nav>
   )
 }
@@ -349,19 +350,24 @@ function Rates({ onPick }: { onPick: (p: string) => void }) {
   )
 }
 
-function Trust() {
+// Brand safety lives on its own page (/brand-safety) since Dec 19, to keep the home page shorter.
+export function Trust() {
   return (
-    <section id="trust" className="bg-sand-dark py-20 md:py-32">
+    <section id="trust" className="bg-sand-dark py-16 md:py-28">
       <div className="mx-auto max-w-6xl px-4 grid md:grid-cols-2 gap-12">
         <div className="md:sticky md:top-24 self-start">
-          <p className="eyebrow">07 / Brand safety</p>
-          <h2 className="section-title mt-4">Brand-safe by design. Labeled every time.</h2>
+          <p className="eyebrow">Brand safety</p>
+          <h1 className="section-title mt-4">Brand-safe by design. Labeled every time.</h1>
           <p className="mt-5 text-lg text-ink/75">AI content only works if audiences trust it. Brooklyn follows platform AI-label rules and US "synthetic performer" ad disclosure laws on every post, so your brand never has to explain itself.</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="/#inquire" className="btn-primary">Start a Pilot Pack</a>
+            <a href="/blog/why-every-post-is-labeled-ai" className="inline-flex items-center rounded-full px-5 py-3 ring-1 ring-ink/20 hover:ring-ink/50">Why every post says AI</a>
+          </div>
         </div>
         <ul className="grid gap-3">
           {rules.map(([t, d]) => (
             <li key={t} className="rounded-2xl bg-white/80 ring-1 ring-ink/5 p-6">
-              <h3 className="font-semibold text-lg tracking-tight">{t}</h3>
+              <h2 className="font-semibold text-lg tracking-tight">{t}</h2>
               <p className="mt-1 text-ink/80">{d}</p>
             </li>
           ))}
@@ -416,7 +422,7 @@ function Inquiry({ plan, setPlan }: { plan: string; setPlan: (p: string) => void
     <section id="inquire" className="bg-ocean-deep text-white py-20 md:py-32">
       <div className="mx-auto max-w-6xl px-4 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] gap-10">
         <div>
-          <p className="eyebrow !text-white/70">08 / Contact</p>
+          <p className="eyebrow !text-white/70">07 / Contact</p>
           <h2 className="section-title mt-4">Let's make something sunny.</h2>
           <p className="mt-5 text-lg text-white/85">Tell us about your product. We reply within 2 business days with concept ideas and a quote. No commitment.</p>
           <a href={MEDIA_KIT} className="btn-ghost mt-8" target="_blank" rel="noopener">Download media kit (PDF)</a>
@@ -460,7 +466,7 @@ export function Footer() {
         </div>
         <div className="shrink-0 space-y-2 md:text-right">
           <p><a href={"mailto:" + CONTACT_EMAIL} className="underline underline-offset-4 hover:text-white">{CONTACT_EMAIL}</a></p>
-          <p><a href="/blog" className="underline underline-offset-4 hover:text-white mr-4">Blog</a>© 2026 Two Valley Studio · A Fairfield Kr8tive LLC brand</p>
+          <p><a href="/blog" className="underline underline-offset-4 hover:text-white mr-4">Blog</a><a href="/brand-safety" className="underline underline-offset-4 hover:text-white mr-4">Brand safety</a>© 2026 Two Valley Studio · A Fairfield Kr8tive LLC brand</p>
         </div>
       </div>
     </footer>
