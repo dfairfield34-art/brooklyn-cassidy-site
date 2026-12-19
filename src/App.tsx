@@ -456,7 +456,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 pt-10 pb-28 flex flex-col md:flex-row gap-6 justify-between">
         <div className="space-y-2 max-w-xl">
           <p>Brooklyn Cassidy is a fictional AI creator. She is not a real person and does not personally use, taste or test products.</p>
-          <p>Created and managed by Two Valley Studio.</p>
+          <p>Created and managed by Two Valley Studio. All images © 2026 Two Valley Studio. Please don't copy or reuse them without written permission.</p>
         </div>
         <div className="shrink-0 space-y-2 md:text-right">
           <p><a href={"mailto:" + CONTACT_EMAIL} className="underline underline-offset-4 hover:text-white">{CONTACT_EMAIL}</a></p>
