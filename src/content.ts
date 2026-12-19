@@ -105,6 +105,10 @@ export const heroProps: EliasProps = {
 // 12 different scenes, used twice so the copies sit on opposite sides of the ring.
 const ringScenes = ["concept-lip-oil", "cliff-denim", "concept-cold-brew", "truck-front", "coast-miles", "robe-rollers", "concept-tumbler", "boots-sand", "porch-coffee", "patio-dinner", "concept-jewelry", "coast-walk", "golden-hour", "truck-hat", "concept-trail", "coast-profile", "in-my-bag", "truck-side", "concept-beach", "about", "beach-to-country"]
 export const ringCards = ringScenes.map((n) => img(n)) // 21 unique scenes (Dec 19 adds), no repeats
+
+// Closer ring: 28 scenes from the Dec 14-15 Higgsfield sets, screened for brand safety (no real logos, no thong/sheer shots)
+const closerScenes = ["golden-gate", "tumbler-unbox", "ranch-truck", "latte-art", "bigsur-bridge", "car-gloss", "festival-hat", "serum-shelf", "valley-sunrise", "pantry-reset", "cable-car", "trail-bottle", "ranch-fence", "frother-latte", "pool-coverup", "packing-cubes", "waterfall-smile", "porch-mug", "concert-fringe", "yoga-mat", "market-tulips", "gym-sip", "meadow-peaks", "park-picnic", "river-flannel", "night-out", "camp-lantern", "rooftop-lights"]
+export const closerCards = closerScenes.map((n) => img(`c-${n}`))
 export const ringSky = img("ring-sky") // simple sunset gradient, made for this section
 
 // ---------- Concept work marquee (old Work section, kept so it can be swapped back) ----------
