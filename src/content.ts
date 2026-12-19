@@ -103,32 +103,38 @@ export const heroProps: EliasProps = {
 
 // ---------- Concept work ring (Work section) ----------
 // 12 different scenes, used twice so the copies sit on opposite sides of the ring.
-const ringScenes = ["concept-lip-oil", "concept-cold-brew", "coast-miles", "concept-tumbler", "porch-coffee", "concept-jewelry", "golden-hour", "concept-trail", "in-my-bag", "concept-beach", "about", "beach-to-country"]
-export const ringCards = [...ringScenes, ...ringScenes].map((n) => img(n))
+const ringScenes = ["concept-lip-oil", "cliff-denim", "concept-cold-brew", "truck-front", "coast-miles", "robe-rollers", "concept-tumbler", "boots-sand", "porch-coffee", "patio-dinner", "concept-jewelry", "coast-walk", "golden-hour", "truck-hat", "concept-trail", "coast-profile", "in-my-bag", "truck-side", "concept-beach", "about", "beach-to-country"]
+export const ringCards = ringScenes.map((n) => img(n)) // 21 unique scenes (Dec 19 adds), no repeats
 export const ringSky = img("ring-sky") // simple sunset gradient, made for this section
 
 // ---------- Concept work marquee (old Work section, kept so it can be swapped back) ----------
 export const workRows = [
   [
     { src: img("concept-lip-oil"), alt: "Beauty close-up: Brooklyn with a pink lip oil" },
-    { src: img("concept-cold-brew"), alt: "Coffee routine: Brooklyn pouring cold brew" },
+    { src: img("robe-rollers"), alt: "Slow morning: Brooklyn in a robe and hair rollers with coffee" },
     { src: img("concept-tumbler"), alt: "Car selfie: Brooklyn with a sage travel tumbler" },
-    { src: img("concept-jewelry"), alt: "Unboxing: Brooklyn opening a small jewelry case" },
+    { src: img("truck-front"), alt: "Country weekend: Brooklyn by a turquoise pickup holding a straw hat" },
     { src: img("concept-trail"), alt: "Trail hydration: Brooklyn with a water bottle" },
+    { src: img("cliff-denim"), alt: "Golden hour: Brooklyn in a denim jacket above the Malibu coast" },
+    { src: img("concept-jewelry"), alt: "Unboxing: Brooklyn opening a small jewelry case" },
   ],
   [
     { src: img("concept-beach"), alt: "Beach lifestyle: Brooklyn running into the surf" },
+    { src: img("patio-dinner"), alt: "Night out: Brooklyn on a string-lit patio" },
     { src: img("in-my-bag"), alt: "Everyday carry: Brooklyn with a tote and yoga mat" },
+    { src: img("boots-sand"), alt: "Beach to country: Brooklyn pouring sand out of a cowboy boot" },
     { src: img("porch-coffee"), alt: "Brooklyn with a yellow mug on her porch" },
-    { src: img("concept-lip-oil"), alt: "Beauty close-up: Brooklyn with a pink lip oil" },
+    { src: img("truck-hat"), alt: "Country weekend: Brooklyn in a white tank with a straw hat" },
     { src: img("beach-to-country"), alt: "Brooklyn in boots at sunset by hay bales" },
   ],
   [
-    { src: img("concept-tumbler"), alt: "Car selfie: Brooklyn with a sage travel tumbler" },
-    { src: img("concept-jewelry"), alt: "Unboxing: Brooklyn opening a small jewelry case" },
-    { src: img("coast-miles"), alt: "Brooklyn running the Malibu coast path" },
+    { src: img("coast-walk"), alt: "Active: Brooklyn walking the coast path in running gear" },
     { src: img("concept-cold-brew"), alt: "Coffee routine: Brooklyn pouring cold brew" },
-    { src: img("concept-beach"), alt: "Beach lifestyle: Brooklyn running into the surf" },
+    { src: img("truck-side"), alt: "Country weekend: Brooklyn laughing by an old pickup" },
+    { src: img("coast-miles"), alt: "Brooklyn running the Malibu coast path" },
+    { src: img("coast-profile"), alt: "Active: Brooklyn looking out over the ocean after a run" },
+    { src: img("golden-hour"), alt: "Brooklyn on the coast at golden hour" },
+    { src: img("about"), alt: "Brooklyn smiling, close-up" },
   ],
 ]
 

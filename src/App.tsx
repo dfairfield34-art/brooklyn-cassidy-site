@@ -186,7 +186,7 @@ export function Closer() {
               [{ text: "Start with a $500 " }, { text: "Pilot Pack", underline: true }, { text: ". All scenes are AI-generated concepts, unsponsored." }],
             ]}
             stats={[
-              { value: 12, label: "Concept scenes" },
+              { value: 21, label: "Concept scenes" },
               { value: 5, label: "Content pillars" },
               { value: 100, suffix: "%", label: "Labeled AI" },
             ]}
@@ -228,7 +228,7 @@ export function WorkMarquee() {
           </p>
           <h2 className="text-3xl md:text-5xl font-semibold leading-[1.05] text-balance">Product in hand, in the styles brands buy most.</h2>
           <p className="hidden sm:block text-base sm:text-lg text-ink/80 max-w-lg text-pretty">
-            Beauty close-ups, coffee routines, car selfies, unboxings and beach days.
+            Beauty close-ups, coffee routines, car selfies, beach days and country weekends.
             All unsponsored, generic products, no brand affiliation.
           </p>
           <LiquidButton size="xl" className="mt-2 rounded-full text-ink font-semibold" onClick={() => document.getElementById("rates")?.scrollIntoView({ behavior: "smooth" })}>
