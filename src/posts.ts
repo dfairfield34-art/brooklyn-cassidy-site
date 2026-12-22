@@ -38,7 +38,7 @@ export const posts: Post[] = [
       { list: [
         "2 UGC-style videos, 15 to 30 seconds each, with 4 different hooks so you can test which opening stops the scroll.",
         "A 5-photo styled set, cropped for feed (4:5) and stories (9:16).",
-        "1 post plus 2 stories on my own channels, labeled as AI and as paid, every time.",
+        "A bonus post plus 2 stories on my own channels once they launch, labeled as AI and as paid, every time.",
         "30 days of organic usage, so you can post the files on your own accounts.",
         "1 round of revisions, because sometimes the second take is the one.",
       ] },

@@ -97,7 +97,7 @@ function TabNav() {
 }
 
 function Facts() {
-  const facts = [["Malibu, CA", "Home base"], ["5 pillars", "Built for product-in-hand"], ["5 days", "Typical turnaround"], ["100%", "Posts labeled AI"]]
+  const facts = [["~5 days", "Brief to finished files"], ["$0", "Shipping or samples"], ["From $500", "Pilot Pack, all in"], ["100%", "Labeled AI, brand-safe"]]
   return (
     <section className="border-y border-ink/10 bg-sand">
       <ul className="mx-auto max-w-6xl px-4 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 md:divide-x md:divide-ink/10">
@@ -135,7 +135,7 @@ function Pillars() {
       <div className="mx-auto max-w-6xl px-4">
         <p className="eyebrow">02 / Content pillars</p>
         <h2 className="section-title mt-4 max-w-3xl">Five content pillars. Your product drops right in.</h2>
-        <p className="mt-5 text-lg text-ink/75 max-w-2xl">A sponsored post looks like her normal post, just with #ad on top. That is what makes it perform.</p>
+        <p className="mt-5 text-lg text-ink/75 max-w-2xl">Each pillar is a ready-made world for your product, so the content looks native to the feed instead of staged. That is what makes UGC-style ads perform.</p>
         <div className="mt-10 -mx-4 px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-5 sm:overflow-visible [scrollbar-width:none]">
           {pillars.map((p) => (
             <article key={p.name} className="w-[78%] shrink-0 snap-center sm:w-auto group rounded-3xl bg-white overflow-hidden flex flex-col ring-1 ring-ink/5 transition duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(19,34,44,0.4)]">
@@ -320,7 +320,7 @@ function Rates({ onPick }: { onPick: (p: string) => void }) {
         <div className="mx-auto max-w-6xl px-4 pt-20 md:pt-28 pb-14 text-center">
           <p className="eyebrow">06 / Rates</p>
           <h2 className="section-title mt-3 mx-auto max-w-3xl">Start with one Pilot Pack. Scale when it works.</h2>
-          <p className="mt-5 text-lg text-ink/75 max-w-2xl mx-auto text-pretty">Launch pricing. You are buying content you can run as ads, made fast and labeled right.</p>
+          <p className="mt-5 text-lg text-ink/75 max-w-2xl mx-auto text-pretty">Launch pricing. You get content you can post or run as ads, made in about a week, labeled right, for less than one traditional creator shoot.</p>
         </div>
       </div>
       <div ref={holder} className="min-h-[100svh]">
@@ -405,9 +405,15 @@ function Inquiry({ plan, setPlan }: { plan: string; setPlan: (p: string) => void
     }
     delete data.company_fax
     data.source = "brooklyncassidy-website"
+    // Fields GoHighLevel maps straight onto a contact
+    const [first, ...rest] = (data.name || "").trim().split(/\s+/)
+    data.first_name = first || ""
+    data.last_name = rest.join(" ")
+    data.company_name = data.brand || ""
+    data.tags = "brooklyn-inquiry"
     if (!FORM_ENDPOINT && CONTACT_EMAIL) {
       // No CRM hook yet: hand the inquiry to the visitor's email app, pre-filled.
-      const body = Object.entries(data).filter(([k]) => k !== "source").map(([k, v]) => `${k}: ${v}`).join("\n")
+      const body = Object.entries(data).filter(([k]) => !["source", "first_name", "last_name", "company_name", "tags"].includes(k)).map(([k, v]) => `${k}: ${v}`).join("\n")
       const subject = `Brooklyn Cassidy inquiry: ${data.brand || data.name || "new brand"}`
       window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
       setStatus({ text: `Your email app should open with this filled in. If it doesn't, write to ${CONTACT_EMAIL}.`, tone: "ok" })
@@ -424,7 +430,7 @@ function Inquiry({ plan, setPlan }: { plan: string; setPlan: (p: string) => void
       form.reset()
       setStatus({ text: "Thanks! We'll reply within 2 business days.", tone: "ok" })
     } catch {
-      setStatus({ text: "Something went wrong. Please try again in a minute.", tone: "error" })
+      setStatus({ text: `Something went wrong on our side. Please email ${CONTACT_EMAIL} and we'll pick it up.`, tone: "error" })
     }
   }
 
@@ -433,10 +439,10 @@ function Inquiry({ plan, setPlan }: { plan: string; setPlan: (p: string) => void
       <div className="mx-auto max-w-6xl px-4 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] gap-10">
         <div>
           <p className="eyebrow !text-white/70">07 / Contact</p>
-          <h2 className="section-title mt-4">Let's make something sunny.</h2>
-          <p className="mt-5 text-lg text-white/85">Tell us about your product. We reply within 2 business days with concept ideas and a quote. No commitment.</p>
+          <h2 className="section-title mt-4">Get concepts for your product in 2 business days.</h2>
+          <p className="mt-5 text-lg text-white/85">Tell us what you sell. We reply with 2 to 3 scene ideas and a fixed quote. No call needed, no commitment.</p>
           <a href={MEDIA_KIT} className="btn-ghost mt-8" target="_blank" rel="noopener">Download media kit (PDF)</a>
-          <p className="mt-8 text-sm text-white/70">Instagram and TikTok launching soon.</p>
+          <p className="mt-8 text-sm text-white/70">Brooklyn's Instagram and TikTok launch soon. Early brands get their bonus posts in her first weeks.</p>
         </div>
         <form onSubmit={submit} noValidate className="rounded-[2rem] bg-white text-ink p-6 md:p-10 grid sm:grid-cols-2 gap-5 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.6)]">
           <div><label className="label" htmlFor="f-name">Your name</label><input className="field" id="f-name" name="name" autoComplete="name" required /></div>
