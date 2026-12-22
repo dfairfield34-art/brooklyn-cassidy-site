@@ -199,9 +199,19 @@ export function Closer() {
 
 // Work section (Edge Blur marquee). Live again since Dec 18; the halo ring version is <Work /> above, kept for swap-back.
 export function WorkMarquee() {
+  // Dec 22 speed pass: the marquee's script is heavy, so it loads only when the section is near the screen.
+  const holder = useRef<HTMLElement>(null)
+  const [near, setNear] = useState(false)
+  useEffect(() => {
+    const el = holder.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect() } }, { rootMargin: "600px 0px" })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
   return (
-    <section id="work" className="h-[86svh] min-h-[560px] max-h-[860px] w-full">
-      <Suspense fallback={<div className="h-full w-full bg-sand" />}>
+    <section id="work" ref={holder} className="h-[86svh] min-h-[560px] max-h-[860px] w-full bg-sand">
+      {near && <Suspense fallback={<div className="h-full w-full bg-sand" />}>
       <EdgeBlurMarqueeHero
         rowImages={workRows}
         rows={3}
@@ -237,7 +247,7 @@ export function WorkMarquee() {
           <p className="text-sm text-ink/70">All images are AI-generated concept samples, not paid partnerships.</p>
         </div>
       </EdgeBlurMarqueeHero>
-      </Suspense>
+      </Suspense>}
     </section>
   )
 }

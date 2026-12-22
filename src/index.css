@@ -43,6 +43,7 @@
 [data-slot='elias'].brooklyn-hero {
   --color-ea-page: #f5ecdf;
   --color-ea-accent: #ff6b57;
+  --color-ea-muted: #625c58; /* Dec 22: 5.6:1 on page, was 4.1 */
   --color-ea-ink: #13222c;
   --color-ea-paper: #efe4d3;
 }
@@ -70,3 +71,6 @@
 
 /* Image protection: no drag-out, no long-press save menu on iPhone */
 img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
+
+/* Dec 22: nav logo in ink, sunset on cream was 2.4:1 */
+.brooklyn-hero .ea-nav-logo { color: var(--color-ea-ink); }
