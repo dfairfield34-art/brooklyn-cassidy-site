@@ -136,7 +136,7 @@ function Pillars() {
         <p className="eyebrow">02 / Content pillars</p>
         <h2 className="section-title mt-4 max-w-3xl">Five content pillars. Your product drops right in.</h2>
         <p className="mt-5 text-lg text-ink/75 max-w-2xl">Each pillar is a ready-made world for your product, so the content looks native to the feed instead of staged. That is what makes UGC-style ads perform.</p>
-        <div className="mt-10 -mx-4 px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-5 sm:overflow-visible [scrollbar-width:none]">
+        <div role="region" aria-label="Content pillars, swipe for more" tabIndex={0} className="mt-10 -mx-4 px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-5 sm:overflow-visible [scrollbar-width:none]">
           {pillars.map((p) => (
             <article key={p.name} className="w-[78%] shrink-0 snap-center sm:w-auto group rounded-3xl bg-white overflow-hidden flex flex-col ring-1 ring-ink/5 transition duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(19,34,44,0.4)]">
               <div className="overflow-hidden"><img src={img(p.img)} alt={p.alt} className="w-full aspect-[4/5] object-cover transition duration-700 group-hover:scale-[1.04]" loading="lazy" width={900} height={1125} /></div>
