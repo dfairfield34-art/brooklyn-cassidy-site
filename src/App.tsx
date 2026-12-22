@@ -9,7 +9,7 @@ import type { VitraPlan } from "@/components/ui/vitra-glass-pricing"
 const EdgeBlurMarqueeHero = lazy(() => import("@/components/ui/edge-blur-marquee-hero"))
 const VitraPricing = lazy(() => import("@/components/ui/vitra-glass-pricing"))
 const HaloRingHero = lazy(() => import("@/components/ui/halo-ring-hero"))
-import { FORM_ENDPOINT, CONTACT_EMAIL, img, heroProps, workRows, closerCards, ringSky, pricePlans, pillars, steps, rules, plans, categories } from "@/content"
+import { FORM_ENDPOINT, CONTACT_EMAIL, img, heroProps, workRows, ringCards, ringSky, pricePlans, pillars, steps, rules, plans, categories } from "@/content"
 
 const MEDIA_KIT = `${import.meta.env.BASE_URL}media-kit.pdf`
 
@@ -177,7 +177,7 @@ export function Closer() {
             height="100%"
             name="Brooklyn"
             nameSuffix=" Cassidy"
-            cards={closerCards}
+            cards={ringCards}
             sky={ringSky}
             links={[{ label: "Start a Pilot Pack", href: "#inquire" }, { label: "Read the blog", href: "/blog" }]}
             loadingLabel="One last spin"
@@ -186,7 +186,7 @@ export function Closer() {
               [{ text: "Start with a $500 " }, { text: "Pilot Pack", underline: true }, { text: ". All scenes are AI-generated concepts, unsponsored." }],
             ]}
             stats={[
-              { value: 28, label: "Concept scenes" },
+              { value: 21, label: "Concept scenes" },
               { value: 5, label: "Content pillars" },
               { value: 100, suffix: "%", label: "Labeled AI" },
             ]}
