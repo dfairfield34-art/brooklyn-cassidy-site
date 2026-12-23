@@ -475,15 +475,24 @@ function Inquiry({ plan, setPlan }: { plan: string; setPlan: (p: string) => void
 export function Footer() {
   return (
     <footer className="bg-ink text-white/75 text-sm">
-      <div className="mx-auto max-w-6xl px-4 pt-10 pb-28 flex flex-col md:flex-row gap-6 justify-between">
+      <div className="mx-auto max-w-6xl px-4 pt-10 pb-8 flex flex-col md:flex-row gap-6 justify-between">
         <div className="space-y-2 max-w-xl">
           <p>Brooklyn Cassidy is a fictional AI creator. She is not a real person and does not personally use, taste or test products.</p>
-          <p>Created and managed by Two Valley Studio. All images © 2026 Two Valley Studio. Please don't copy or reuse them without written permission.</p>
+          <p>Created and managed by Fairfield Kr8tive Lab. All images © 2026 Fairfield Kr8tive Lab. Please don't copy or reuse them without written permission.</p>
         </div>
         <div className="shrink-0 space-y-2 md:text-right">
           <p><a href={"mailto:" + CONTACT_EMAIL} className="underline underline-offset-4 hover:text-white">{CONTACT_EMAIL}</a></p>
-          <p><a href="/blog" className="underline underline-offset-4 hover:text-white mr-4">Blog</a><a href="/brand-safety" className="underline underline-offset-4 hover:text-white mr-4">Brand safety</a>© 2026 Two Valley Studio · A Fairfield Kr8tive LLC brand</p>
+          <p><a href="/blog" className="underline underline-offset-4 hover:text-white mr-4">Blog</a><a href="/brand-safety" className="underline underline-offset-4 hover:text-white mr-4">Brand safety</a>© 2026 Fairfield Kr8tive Lab · A Fairfield Kr8tive LLC brand</p>
         </div>
+      </div>
+      {/* Family of sites (Derek, Dec 23, 2026: connect all his sites) + standing credit on every site. */}
+      <div className="mx-auto max-w-6xl px-4 pb-28 space-y-2 text-xs text-white/60">
+        <p>
+          A <a href="https://fairfieldmedia.online/ai-influencers" target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-white">Fairfield Media influencer</a>
+          {" "}· Also from Derek M Fairfield: <a href="https://fairfieldmedia.online" target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-white">Fairfield Media</a>
+          {" "}· <a href="https://relentlessfaith.app" target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-white">Relentless Faith</a>
+        </p>
+        <p>Designed and Managed by <a href="https://twovalleyintelligence.com" target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-white">Two Valley Intelligence</a></p>
       </div>
     </footer>
   )
