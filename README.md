@@ -1,7 +1,7 @@
 # Brooklyn Cassidy · Creator Website
 
 Brand-facing website for **Brooklyn Cassidy**, the AI lifestyle creator by Two Valley Studio.
-Its one job: turn a pitch-email click into a brand inquiry, starting with the **$500 Pilot Pack**.
+Its one job: turn a pitch-email click into a brand inquiry, starting with the **Pilot Pack**.
 
 © 2026 Two Valley Studio · A Fairfield Kr8tive LLC brand
 
@@ -32,7 +32,7 @@ brooklyn-cassidy-site/
       ├─ elias-author-hero.tsx        the hero (giant name, cut-out portrait, offer card, note to brands)
       ├─ edge-blur-marquee-hero.tsx   the moving image wall in the Concept work section
       ├─ liquid-glass-tab-bar.tsx     the floating section nav
-      ├─ vitra-glass-pricing.tsx      the glass pricing cards in Rates
+      ├─ vitra-glass-pricing.tsx      glass pricing cards (not used since Dec 23, kept for swap-back)
       └─ liquid-glass-button.tsx      glass buttons (Concept work, media kit)
    ├─ fonts.css                      self-hosted fonts (files in src/assets/fonts), no Google calls
 ```
@@ -67,9 +67,8 @@ To make the final site files: `npm run build`. They land in `dist/`. `npm run pr
 - **Hero portrait:** `public/img/portrait-cutout.webp` (a transparent cut-out of reference 22, cropped at the chest). Swap the file to change it.
 - **Hero colors:** the `.brooklyn-hero` block at the bottom of `src/index.css`. The giant-name size is set there too, because BROOKLYN is longer than the demo name.
 - **Concept work wall:** `workRows` in `src/content.ts` for images; props on `<EdgeBlurMarqueeHero>` in the `Work()` block of `src/App.tsx` for motion.
-- **Prices and what each plan includes:** `pricePlans` in `src/content.ts`. The Rates backdrop is `public/img/rates-backdrop.webp`.
+- **What each package includes:** `packages` in `src/content.ts`. The site shows no prices; add none until Derek approves pricing.
 - **Tab bar sections:** `TABS` in `src/App.tsx` (ids must match section ids).
-- **Prices:** search `src/App.tsx` for the dollar amount, and update `plans` in `src/content.ts`.
 - **Images:** drop a `.webp` into `public/img/` (900px wide max) and reference it with `img("name")` in `content.ts`.
 
 ## Adding more shadcn components later
@@ -95,7 +94,7 @@ npx shadcn@latest init           # writes components.json and lib/utils.ts
 
 `elias-author-hero.tsx` (Elias editorial author hero) is pasted unchanged. It needs `motion` and `lucide-react` (already installed). On a desktop with a mouse it adds an ink-splash intro, depth drift and a spotlight cursor; on phones it stacks simply. The "books" card shows the offers (Pilot Pack, Monthly, Single pieces) and the self-writing letter is a note to brands with the house rules.
 
-`vitra-glass-pricing.tsx` (Code and Chill) has four small edits, all marked `TV:` in the file, so one-time and "from" prices read honestly: a per-plan `unit` and `note`, and `decimals`, `showBilling` and `popularLabel` props. It loads only when you scroll near Rates, so its intro plays on arrival. "Choose this" pre-fills the inquiry form.
+`vitra-glass-pricing.tsx` (Code and Chill) has four small edits, all marked `TV:` in the file, so one-time and "from" prices read honestly: a per-plan `unit` and `note`, and `decimals`, `showBilling` and `popularLabel` props. Not used on the site since Dec 23, 2026, when prices came off. The Packages section in `App.tsx` replaced it.
 
 `liquid-glass-button.tsx` is pasted unchanged (needs `@radix-ui/react-slot` and `class-variance-authority`, already installed).
 

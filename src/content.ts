@@ -28,7 +28,7 @@ export const heroProps: EliasProps = {
     ],
     right: [
       { label: "Work", href: "#work" },
-      { label: "Rates", href: "#rates" },
+      { label: "Packages", href: "#packages" },
     ],
   },
   navCta: { label: "Work with Brooklyn", href: "#inquire" },
@@ -38,7 +38,7 @@ export const heroProps: EliasProps = {
     roles: ["AI creator", "Malibu", "UGC"],
     headline: ["Your product,", "in her hands,", "no shoot needed."],
     description:
-      "UGC videos and photos from your product shots in about 5 days. A fictional AI creator by Two Valley Studio, always labeled AI. From $500.",
+      "UGC videos and photos from your product shots in about 5 days. A fictional AI creator by Two Valley Studio, always labeled AI.",
   },
   portrait: {
     src: img("portrait-cutout"),
@@ -46,12 +46,12 @@ export const heroProps: EliasProps = {
     height: 1125,
     alt: "Brooklyn Cassidy, AI-generated, smiling in a white tee with wind-blown blonde waves",
   },
-  // The "books" card cycles through the offers. Prices match the rate card.
+  // The "books" card cycles through the offers. No prices on the site.
   books: [
     {
       label: "Start here",
-      title: "Pilot Pack, $500",
-      coverLines: ["Pilot", "Pack", "$500"],
+      title: "Pilot Pack",
+      coverLines: ["The", "Pilot", "Pack"],
       topics: ["2 videos", "4 hooks", "5 photos"],
       art: "sunrise",
       colors: { cover: "#f8dccb", type: "#13222c", spine: "#ff6b57" },
@@ -61,28 +61,28 @@ export const heroProps: EliasProps = {
     },
     {
       label: "Ongoing",
-      title: "Monthly Content Partner, $1,200 a month",
-      coverLines: ["Monthly", "partner", "$1,200"],
+      title: "Monthly Content Partner",
+      coverLines: ["Monthly", "content", "partner"],
       topics: ["4 videos", "10 photos", "Priority"],
       art: "days",
       colors: { cover: "#d3e6f1", type: "#13222c", spine: "#9fd6ef" },
       chapter: "What you get",
       chapterTitle: "Content every month",
-      text: "Fresh content every month: 4 videos and 10 photos, priority turnaround, rolling 30-day organic usage and 2 posts on her channels once they launch. 3-month minimum.",
+      text: "Fresh content every month: 4 videos and 10 photos, priority turnaround, rolling 30-day organic usage and 2 posts on her channels once they launch.",
     },
     {
       label: "Single pieces",
-      title: "Single pieces from $150",
-      coverLines: ["Single", "pieces", "from $150"],
-      topics: ["Photo set $150", "Video $200", "3-pack $500"],
+      title: "Single pieces",
+      coverLines: ["Just", "single", "pieces"],
+      topics: ["Photo set", "Video", "3-pack"],
       art: "path",
       colors: { cover: "#e8d9c3", type: "#13222c", spine: "#17506b" },
       chapter: "What you get",
       chapterTitle: "Just what you need",
-      text: "Need one asset fast? A 5-still photo set for $150, one 15 to 30 second UGC video for $200, or a video 3-pack for $500.",
+      text: "Need one asset fast? Pick a 5-still photo set, one 15 to 30 second UGC video, or a video 3-pack.",
     },
   ],
-  bookCard: { href: "#rates", open: "Open", close: "Close and show the next offer", folio: "1" },
+  bookCard: { href: "#packages", open: "Open", close: "Close and show the next offer", folio: "1" },
   // The self-writing note: real house rules, no invented reviews or results.
   letter: {
     eyebrow: "A note to brands",
@@ -95,7 +95,7 @@ export const heroProps: EliasProps = {
       "Every post carries a clear AI label. No guessing.",
       "I will never claim to have tried your product.",
       "You approve the concepts before anything is made.",
-      "Start small with one $500 Pilot Pack.",
+      "Start small with one Pilot Pack.",
     ],
     counter: "Note",
   },
@@ -176,22 +176,23 @@ export const rules = [
   ["Human approval", "A real producer approves every frame, caption and post time."],
 ]
 
-export const plans = ["Pilot Pack ($500)", "Monthly Content Partner ($1,200/mo)", "Single pieces", "Not sure yet"]
+export const plans = ["Pilot Pack", "Monthly Content Partner", "Single pieces", "Not sure yet"]
 
-// ---------- Rates (glass pricing cards) ----------
-// "monthly" is the price shown; "yearly" must match it (we do not sell yearly).
+// ---------- Packages (what each one includes) ----------
+// No prices on the site (Dec 23, 2026). Brands get a fixed quote by email.
+// Don't add a dollar amount here until Derek approves pricing.
 // formPlan is what gets pre-selected in the inquiry form.
-export const pricePlans = [
+export const packages = [
   {
-    id: "single", name: "Single pieces", monthly: 150, yearly: 150, unit: "+", note: "Per piece, paid upfront", formPlan: plans[2],
-    features: ["5-still styled photo set: $150", "UGC video, 15 to 30s: $200", "Video 3-pack: $500", "4:5 and 9:16 crops", "30-day organic usage"],
+    id: "single", name: "Single pieces", formPlan: plans[2],
+    features: ["5-still styled photo set", "UGC video, 15 to 30s", "Video 3-pack", "4:5 and 9:16 crops", "30-day organic usage"],
   },
   {
-    id: "pilot", name: "Pilot Pack", monthly: 500, yearly: 500, unit: "", note: "One-time, paid upfront", popular: true, formPlan: plans[0],
+    id: "pilot", name: "Pilot Pack", popular: true, formPlan: plans[0],
     features: ["2 UGC-style videos, 15 to 30s", "4 hooks to A/B test", "5-photo styled set (4:5 and 9:16)", "30-day organic usage, 1 revision round", "Bonus: 1 post + 2 stories once her channels launch"],
   },
   {
-    id: "monthly", name: "Monthly Content Partner", monthly: 1200, yearly: 1200, unit: "/mo", note: "3-month minimum", formPlan: plans[1],
+    id: "monthly", name: "Monthly Content Partner", formPlan: plans[1],
     features: ["4 videos and 10 photos every month", "Priority turnaround", "Rolling 30-day organic usage", "Concepts approved before production", "2 posts a month once her channels launch"],
   },
 ]

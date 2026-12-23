@@ -4,7 +4,7 @@ Tick each box before the site goes public. Items marked 🔒 need Derek's approv
 
 ## Content
 - [ ] Derek approves all copy on the preview link
-- [ ] 🔒 Rates approved (site shows rate-card pilot pricing: $500 Pilot Pack, $1,200/mo partner, $150 photo set, $200 video). Revenue-lane packs ($250/$650/$1,100) are NOT on the site.
+- [ ] 🔒 Pricing approved by Derek before any price goes back on the site or the media kit (all prices removed Dec 23)
 - [ ] "Reply within 2 business days" and "about 5 business days" turnaround are promises Derek can keep
 - [ ] Media kit PDF is the latest version
 - [ ] Social links added once @brooklyncassidy accounts exist (or keep "launching soon")
