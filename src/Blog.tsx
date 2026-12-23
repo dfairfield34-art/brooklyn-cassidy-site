@@ -26,7 +26,7 @@ function BlogHeader() {
         <div className="flex items-center gap-5 md:gap-8 text-sm uppercase tracking-[0.12em]">
           <a href="/blog" className="hover:text-sunset">Blog</a>
           <a href="/brand-safety" className="hidden md:inline hover:text-sunset">Brand safety</a>
-          <a href="/#rates" className="hidden sm:inline hover:text-sunset">Rates</a>
+          <a href="/#packages" className="hidden sm:inline hover:text-sunset">Packages</a>
           <a href="/#inquire" className="btn-primary !py-2 !px-4 !text-sm normal-case tracking-normal">Work with Brooklyn</a>
         </div>
       </nav>
@@ -116,7 +116,7 @@ export function BlogPost({ slug }: { slug: string }) {
           </div>
           <div className="mt-12"><AiNote /></div>
           <div className="mt-10 rounded-[2rem] bg-ocean-deep text-white p-8 md:p-10">
-            <h2 className="font-display text-3xl font-medium tracking-[-0.02em]">Try Brooklyn with a $500 Pilot Pack.</h2>
+            <h2 className="font-display text-3xl font-medium tracking-[-0.02em]">Try Brooklyn with a Pilot Pack.</h2>
             <p className="mt-3 text-white/85">Two videos, a five-photo set and one post. Files in about 5 business days.</p>
             <a href="/#inquire" className="btn-primary mt-6">Start a Pilot Pack</a>
           </div>

@@ -4,12 +4,10 @@ import FormatHub from "@/components/ui/format-hub"
 import Elias from "@/components/ui/elias-author-hero"
 import { LiquidGlassTabBar } from "@/components/ui/liquid-glass-tab-bar"
 import { LiquidButton } from "@/components/ui/liquid-glass-button"
-import type { VitraPlan } from "@/components/ui/vitra-glass-pricing"
 // Below-the-fold showpieces load in their own files so the first screen paints faster.
 const EdgeBlurMarqueeHero = lazy(() => import("@/components/ui/edge-blur-marquee-hero"))
-const VitraPricing = lazy(() => import("@/components/ui/vitra-glass-pricing"))
 const HaloRingHero = lazy(() => import("@/components/ui/halo-ring-hero"))
-import { FORM_ENDPOINT, CONTACT_EMAIL, img, heroProps, workRows, ringCards, ringSky, pricePlans, pillars, steps, rules, plans, categories } from "@/content"
+import { FORM_ENDPOINT, CONTACT_EMAIL, img, heroProps, workRows, ringCards, ringSky, packages, pillars, steps, rules, plans, categories } from "@/content"
 
 const MEDIA_KIT = `${import.meta.env.BASE_URL}media-kit.pdf`
 
@@ -25,7 +23,7 @@ export default function App() {
         <WorkMarquee />
         <Formats />
         <Steps />
-        <Rates onPick={setPlan} />
+        <Packages onPick={setPlan} />
         <Inquiry plan={plan} setPlan={setPlan} />
         <Closer />
       </main>
@@ -51,7 +49,7 @@ const TABS = [
   { id: "about", label: "About", icon: <UserRound className="h-[22px] w-[22px]" aria-hidden="true" /> },
   { id: "pillars", label: "Content", icon: <Sparkles className="h-[22px] w-[22px]" aria-hidden="true" /> },
   { id: "work", label: "Work", icon: <Images className="h-[22px] w-[22px]" aria-hidden="true" /> },
-  { id: "rates", label: "Rates", icon: <Tag className="h-[22px] w-[22px]" aria-hidden="true" /> },
+  { id: "packages", label: "Packages", icon: <Tag className="h-[22px] w-[22px]" aria-hidden="true" /> },
   { id: "trust", label: "Brand safety", icon: <ShieldCheck className="h-[22px] w-[22px]" aria-hidden="true" /> },
   { id: "inquire", label: "Contact", icon: <Mail className="h-[22px] w-[22px]" aria-hidden="true" /> },
 ]
@@ -97,7 +95,7 @@ function TabNav() {
 }
 
 function Facts() {
-  const facts = [["~5 days", "Brief to finished files"], ["$0", "Shipping or samples"], ["From $500", "Pilot Pack, all in"], ["100%", "Labeled AI, brand-safe"]]
+  const facts = [["~5 days", "Brief to finished files"], ["None", "Shipping or samples"], ["2 to 3", "Scene ideas to pick from"], ["100%", "Labeled AI, brand-safe"]]
   return (
     <section className="border-y border-ink/10 bg-sand">
       <ul className="mx-auto max-w-6xl px-4 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 md:divide-x md:divide-ink/10">
@@ -183,7 +181,7 @@ export function Closer() {
             loadingLabel="One last spin"
             headline={[
               [{ text: "Thanks for scrolling all the way down. Your product could be in the " }, { text: "next ring", underline: true }, { text: "." }],
-              [{ text: "Start with a $500 " }, { text: "Pilot Pack", underline: true }, { text: ". All scenes are AI-generated concepts, unsponsored." }],
+              [{ text: "Start with a " }, { text: "Pilot Pack", underline: true }, { text: ". All scenes are AI-generated concepts, unsponsored." }],
             ]}
             stats={[
               { value: 21, label: "Concept scenes" },
@@ -241,7 +239,7 @@ export function WorkMarquee() {
             Beauty close-ups, coffee routines, car selfies, beach days and country weekends.
             All unsponsored, generic products, no brand affiliation.
           </p>
-          <LiquidButton size="xl" className="mt-2 rounded-full text-ink font-semibold" onClick={() => document.getElementById("rates")?.scrollIntoView({ behavior: "smooth" })}>
+          <LiquidButton size="xl" className="mt-2 rounded-full text-ink font-semibold" onClick={() => document.getElementById("packages")?.scrollIntoView({ behavior: "smooth" })}>
             See what a Pilot Pack includes
           </LiquidButton>
           <p className="text-sm text-ink/70">All images are AI-generated concept samples, not paid partnerships.</p>
@@ -298,58 +296,36 @@ function Steps() {
   )
 }
 
-// Rates: Vitra glass cards over a sunset surf photo. The card button pre-fills the inquiry form.
-// The section mounts when you scroll near it, so the intro plays when you arrive.
-function Rates({ onPick }: { onPick: (p: string) => void }) {
-  const holder = useRef<HTMLDivElement>(null)
-  const [near, setNear] = useState(false)
-  useEffect(() => {
-    const el = holder.current
-    if (!el) return
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect() } }, { rootMargin: "0px 0px -25% 0px" })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-  const pick = (plan: VitraPlan) => {
-    onPick(pricePlans.find((p) => p.id === plan.id)?.formPlan ?? plans[3])
-    window.setTimeout(() => document.getElementById("inquire")?.scrollIntoView({ behavior: "smooth" }), 500)
+// Packages: what each option includes, with no prices. The button pre-fills the inquiry form.
+function Packages({ onPick }: { onPick: (p: string) => void }) {
+  const pick = (formPlan: string) => {
+    onPick(formPlan)
+    document.getElementById("inquire")?.scrollIntoView({ behavior: "smooth" })
   }
   return (
-    <section id="rates" className="bg-ink">
-      <div className="bg-sand">
-        <div className="mx-auto max-w-6xl px-4 pt-20 md:pt-28 pb-14 text-center">
-          <p className="eyebrow">06 / Rates</p>
+    <section id="packages" className="bg-sand">
+      <div className="mx-auto max-w-6xl px-4 py-20 md:py-28">
+        <div className="text-center">
+          <p className="eyebrow">06 / Packages</p>
           <h2 className="section-title mt-3 mx-auto max-w-3xl">Start with one Pilot Pack. Scale when it works.</h2>
-          <p className="mt-5 text-lg text-ink/75 max-w-2xl mx-auto text-pretty">Launch pricing. You get content you can post or run as ads, made in about a week, labeled right, for less than one traditional creator shoot.</p>
+          <p className="mt-5 text-lg text-ink/75 max-w-2xl mx-auto text-pretty">You get content you can post, made in about a week and labeled right. Tell us what you sell and we reply with a fixed quote.</p>
         </div>
-      </div>
-      <div ref={holder} className="min-h-[100svh]">
-        {near && (
-          <Suspense fallback={null}>
-          <VitraPricing
-            plans={pricePlans}
-            image={img("rates-backdrop")}
-            currency="$"
-            decimals={0}
-            showBilling={false}
-            popularLabel="Start here"
-            ctaLabel="Choose this"
-            tilt={9}
-            onSelect={pick}
-          />
-          </Suspense>
-        )}
-      </div>
-      <div className="bg-sand">
-        <div className="mx-auto max-w-6xl px-4 py-14 grid md:grid-cols-[1fr_auto] gap-8 items-center">
+        <ul className="mt-12 grid gap-5 md:grid-cols-3">
+          {packages.map((p) => (
+            <li key={p.id} className={`flex flex-col rounded-[2rem] bg-white p-8 ${p.popular ? "ring-2 ring-sunset" : "ring-1 ring-ink/10"}`}>
+              <p className="min-h-5 text-sm font-medium text-ink/70">{p.popular ? "Start here" : ""}</p>
+              <h3 className="mt-1 font-display text-2xl font-medium tracking-tight">{p.name}</h3>
+              <ul className="mt-5 mb-8 list-disc space-y-2 pl-5 text-ink/80 marker:text-sunset">
+                {p.features.map((f) => <li key={f}>{f}</li>)}
+              </ul>
+              <button type="button" onClick={() => pick(p.formPlan)} aria-label={`Ask for a quote: ${p.name}`} className="btn-primary mt-auto justify-center">Ask for a quote</button>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-12 grid md:grid-cols-[1fr_auto] gap-8 items-center">
           <div>
             <h3 className="font-display text-xl font-semibold">Popular add-ons</h3>
-            <ul className="mt-3 grid sm:grid-cols-3 gap-x-8 gap-y-2 text-ink/80">
-              <li>Paid-ads usage: +30% (30 days) to +100% (12 months)</li>
-              <li>Whitelisting or Spark Ads: +30% per month</li>
-              <li>Extra hook $50 · Rush 48 hours +35%</li>
-            </ul>
-            <p className="mt-5 text-sm text-ink/70">Pilot Packs under $600 are paid upfront. Larger projects: 50% to start, 50% on delivery. Usage starts on delivery.</p>
+            <p className="mt-3 text-ink/80">Paid-ads usage, whitelisting or Spark Ads, extra hooks and 48-hour rush. We quote these before you commit.</p>
           </div>
           <LiquidButton size="xl" className="rounded-full text-ink font-semibold" onClick={() => window.open(MEDIA_KIT, "_blank", "noopener")}>
             Download media kit

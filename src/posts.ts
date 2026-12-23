@@ -25,7 +25,7 @@ export type Post = {
 export const posts: Post[] = [
   {
     slug: "whats-inside-a-pilot-pack",
-    title: "What's inside my $500 Pilot Pack",
+    title: "What's inside my Pilot Pack",
     description: "Hi, I'm Brooklyn. Here's exactly what you get when we try one small project together: the videos, the photos, the usage, and how the week actually runs.",
     date: "2026-12-19",
     tag: "For brands",
@@ -42,7 +42,7 @@ export const posts: Post[] = [
         "30 days of organic usage, so you can post the files on your own accounts.",
         "1 round of revisions, because sometimes the second take is the one.",
       ] },
-      { p: "The price is $500, paid upfront. You don't ship anything. I can't hold your product in real life, so we work from your product images, your brand guide, and the claims you've already approved." },
+      { p: "You get a fixed quote before anything starts, and you don't ship anything. I can't hold your product in real life, so we work from your product images, your brand guide, and the claims you've already approved." },
       { image: img("concept-cold-brew"), alt: "AI-generated concept image: Brooklyn pouring cold brew in a sunny kitchen" },
       { h2: "Why four hooks and not one" },
       { p: "The first two seconds of a short video do most of the work. Same product, same scene, but \"okay, morning check\" lands differently than \"tell me I'm not the only one who...\". So instead of guessing, we give you four openings on the same videos. Run them, see which one holds people, and keep that angle for the next round. It's a little thing that makes the files way more useful than one polished clip." },
@@ -59,7 +59,7 @@ export const posts: Post[] = [
       { p: "Every post says I'm AI, both with the platform's label and in plain words. I don't write reviews, I don't invent before-and-afters, and I don't make up results. Health, beauty and fitness claims only go in if they come from you, in writing. That sounds strict, but it's the part that keeps your brand out of trouble. Nobody wants a viral post that turns into a comment section asking \"wait, is she even real?\"" },
       { p: "Instead, my content does what an AI creator is actually great at: putting your product into a scene people want to be in. A golden-hour drive. A slow porch morning. A beach bag packed for the day. Your approved claims do the talking, and the scene does the selling." },
       { h2: "If the pilot works" },
-      { p: "Then we keep going. The Monthly Content Partner plan is $1,200 a month and keeps the same look, the same voice, and a steady flow of content every week. If the pilot doesn't fit, you still keep the files you paid for, and we part as friends. Either way, you'll know." },
+      { p: "Then we keep going. The Monthly Content Partner plan keeps the same look, the same voice, and a steady flow of content every week. If the pilot doesn't fit, you still keep the files you paid for, and we part as friends. Either way, you'll know." },
       { p: "Come say hi. Tell me what you're launching. ☀️" },
     ],
   },
