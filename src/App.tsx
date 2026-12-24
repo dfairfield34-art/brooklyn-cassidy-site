@@ -244,6 +244,7 @@ export function WorkMarquee() {
           <LiquidButton size="xl" className="mt-2 rounded-full text-ink font-semibold" onClick={() => document.getElementById("rates")?.scrollIntoView({ behavior: "smooth" })}>
             See what a Pilot Pack includes
           </LiquidButton>
+          <a href="/ads" className="font-semibold underline underline-offset-4 hover:text-ocean">Watch 4 sample video ads</a>
           <p className="text-sm text-ink/70">All images are AI-generated concept samples, not paid partnerships.</p>
         </div>
       </EdgeBlurMarqueeHero>
@@ -482,7 +483,7 @@ export function Footer() {
         </div>
         <div className="shrink-0 space-y-2 md:text-right">
           <p><a href={"mailto:" + CONTACT_EMAIL} className="underline underline-offset-4 hover:text-white">{CONTACT_EMAIL}</a></p>
-          <p><a href="/blog" className="underline underline-offset-4 hover:text-white mr-4">Blog</a><a href="/brand-safety" className="underline underline-offset-4 hover:text-white mr-4">Brand safety</a>© 2026 Two Valley Studio · A Fairfield Kr8tive LLC brand</p>
+          <p><a href="/ads" className="underline underline-offset-4 hover:text-white mr-4">Sample ads</a><a href="/blog" className="underline underline-offset-4 hover:text-white mr-4">Blog</a><a href="/brand-safety" className="underline underline-offset-4 hover:text-white mr-4">Brand safety</a>© 2026 Two Valley Studio · A Fairfield Kr8tive LLC brand</p>
         </div>
       </div>
     </footer>

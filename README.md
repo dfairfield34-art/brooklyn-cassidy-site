@@ -70,6 +70,7 @@ To make the final site files: `npm run build`. They land in `dist/`. `npm run pr
 - **Prices and what each plan includes:** `pricePlans` in `src/content.ts`. The Rates backdrop is `public/img/rates-backdrop.webp`.
 - **Tab bar sections:** `TABS` in `src/App.tsx` (ids must match section ids).
 - **Prices:** search `src/App.tsx` for the dollar amount, and update `plans` in `src/content.ts`.
+- **Sample ads page (/ads):** edit `CAMPAIGNS` in `src/Ads.tsx`. Each ad is a `.mp4` plus a same-named `.webp` first picture in `public/ads/`.
 - **Images:** drop a `.webp` into `public/img/` (900px wide max) and reference it with `img("name")` in `content.ts`.
 
 ## Adding more shadcn components later

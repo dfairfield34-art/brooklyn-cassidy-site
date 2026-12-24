@@ -5,6 +5,10 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/ads",
+      "destination": "/index.html"
+    },
+    {
       "source": "/brand-safety",
       "destination": "/index.html"
     },

@@ -4,11 +4,12 @@ import "./fonts.css"
 import "./index.css"
 import App from "./App"
 import { BlogIndex, BlogPost, BrandSafetyPage } from "./Blog"
+import { AdsPage } from "./Ads"
 
-// Tiny router: /blog shows the post list, /blog/<slug> shows one post, everything else is the main page.
+// Tiny router: /ads shows the sample ads, /blog shows the post list, /blog/<slug> shows one post, everything else is the main page.
 const path = window.location.pathname.replace(/\/+$/, "")
 const m = path.match(/^\/blog(?:\/([a-z0-9-]+))?$/)
-const page = path === "/brand-safety" ? <BrandSafetyPage /> : m ? (m[1] ? <BlogPost slug={m[1]} /> : <BlogIndex />) : <App />
+const page = path === "/ads" ? <AdsPage /> : path === "/brand-safety" ? <BrandSafetyPage /> : m ? (m[1] ? <BlogPost slug={m[1]} /> : <BlogIndex />) : <App />
 
 // Light image protection: no right-click "Save image" and no dragging photos off the page.
 // Screenshots still work; the watermark in each file (tools/watermark.py) is the real proof.

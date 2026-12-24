@@ -6,7 +6,7 @@ import { posts, getPost, type Post } from "@/posts"
 const nice = (d: string) =>
   new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })
 
-function useMeta(title: string, description: string) {
+export function useMeta(title: string, description: string) {
   useEffect(() => {
     document.title = title
     document.querySelector('meta[name="description"]')?.setAttribute("content", description)
@@ -18,13 +18,14 @@ function useMeta(title: string, description: string) {
   }, [title, description])
 }
 
-function BlogHeader() {
+export function BlogHeader() {
   return (
     <header className="border-b border-ink/10 bg-sand">
       <nav aria-label="Main" className="mx-auto max-w-6xl px-4 h-20 flex items-center justify-between gap-4">
         <a href="/" className="font-display font-black uppercase tracking-[-0.045em] text-ink text-xl md:text-2xl">Brooklyn Cassidy</a>
         <div className="flex items-center gap-5 md:gap-8 text-sm uppercase tracking-[0.12em]">
-          <a href="/blog" className="hover:text-sunset">Blog</a>
+          <a href="/ads" className="hover:text-sunset">Ads</a>
+          <a href="/blog" className="hidden sm:inline hover:text-sunset">Blog</a>
           <a href="/brand-safety" className="hidden md:inline hover:text-sunset">Brand safety</a>
           <a href="/#rates" className="hidden sm:inline hover:text-sunset">Rates</a>
           <a href="/#inquire" className="btn-primary !py-2 !px-4 !text-sm normal-case tracking-normal">Work with Brooklyn</a>
@@ -34,7 +35,7 @@ function BlogHeader() {
   )
 }
 
-function AiNote() {
+export function AiNote() {
   return (
     <p className="rounded-2xl bg-white/70 border border-ink/10 px-4 py-3 text-sm text-ink/80">
       Brooklyn Cassidy is a fictional AI creator by Two Valley Studio. Every image of her is AI-generated, and she never claims to use, taste or test products.

@@ -99,7 +99,7 @@ export const heroProps: EliasProps = {
     ],
     counter: "Note",
   },
-  socialLinks: [{ label: "Media kit (PDF)", href: `${import.meta.env.BASE_URL}media-kit.pdf` }],
+  socialLinks: [{ label: "Watch sample ads", href: "/ads" }, { label: "Media kit (PDF)", href: `${import.meta.env.BASE_URL}media-kit.pdf` }],
   motion: { cursor: { readLabel: "Open" } },
 }
 
